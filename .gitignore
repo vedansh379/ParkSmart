@@ -1,0 +1,10 @@
+# Keep compiled project classes in bin/ for the required submission structure.
+*.class
+!bin/
+!bin/*.class
+
+# Editor and operating-system files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

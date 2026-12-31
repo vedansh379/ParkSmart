@@ -1,31 +1,89 @@
-# ParkSmart | Mall Parking Occupancy
+# ParkSmart — Mall Parking Occupancy System
 
-## Run the project
+ParkSmart is a Java console application that simulates a mall parking lot with 10 numbered spaces. An attendant can register arriving vehicles, remove departing vehicles, view every slot, and check the current occupancy summary.
 
-Install a JDK version 11 or newer. On Windows, extract the ZIP and double-click Run.bat.
-Alternatively, open a terminal in ParkSmart and run these commands.
+## Features
 
-    javac --release 11 -d bin src/Main.java src/ParkingLot.java
-    java -cp bin Main
+- Park a vehicle in the first available slot (first-fit allocation).
+- Prevent duplicate vehicle registrations.
+- Remove a vehicle using its vehicle number.
+- Display all parking slots and their status.
+- Display occupied spaces, free spaces, and occupancy percentage.
+- Validate vehicle numbers (letters and digits only; no spaces).
 
-Use 1 for entry, 2 for departure, 3 for the slot list and 4 to quit.
-Enter vehicle numbers without spaces. The summary refreshes after each action.
-Each run starts empty. To change capacity, replace 10 in new ParkingLot(10)
-in src/Main.java with another positive integer and recompile.
+## Technology and DSA concepts
 
-## Project files
+- **Language:** Java (JDK 11 or newer)
+- **Interface:** Console / command line
+- **Data structure:** Array (`String[]`)
+- **Algorithms:** Linear search and sequential first-fit traversal
+- **Other concepts:** Array traversal, counters, input validation
 
-- src/Main.java handles the menu and keyboard input.
-- src/ParkingLot.java manages the array, searches and occupancy count.
-- bin/ contains the compiled classes.
-- doc/Abstract.md describes the project.
-- doc/Review.md contains the flow, demo and questions for the review.
+## Project structure
 
-## Team submission
+```text
+ParkSmart/
+├── src/
+│   ├── Main.java
+│   └── ParkingLot.java
+├── bin/
+│   ├── Main.class
+│   └── ParkingLot.class
+├── doc/
+│   ├── Abstract.md
+│   └── Review.md
+├── .gitignore
+├── README.md
+└── Run.bat
+```
 
-One teammate can create a GitHub repository, upload the project and invite
-everyone under Settings > Collaborators. Check that everyone accepts.
-Each member needs at least four genuine commits under their own account.
-For example, a member adding a vehicle search option could commit the lookup
-method, menu integration, tests and updated instructions separately.
-Check the contribution history before submitting the repository link.
+All Java source files are in `src/`, compiled class files are in `bin/`, and project documentation is in `doc/`.
+
+## How to run
+
+### Windows
+
+Install JDK 11 or newer, open the project folder, and double-click `Run.bat`.
+
+### Terminal (Windows, macOS, or Linux)
+
+Run these commands from the project root:
+
+```bash
+javac --release 11 -d bin src/Main.java src/ParkingLot.java
+java -cp bin Main
+```
+
+## Menu options
+
+| Option | Action |
+|---|---|
+| 1 | Park a vehicle |
+| 2 | Remove a vehicle |
+| 3 | Show all parking slots |
+| 4 | Quit |
+
+Each run starts with an empty parking lot. The current version stores data in memory only; vehicle records are not retained after the program closes.
+
+## DSA complexity
+
+Let `n` be the number of parking spaces.
+
+| Operation | Time complexity | Reason |
+|---|---:|---|
+| Find a vehicle | O(n) | Linear search through the array |
+| Park a vehicle | O(n) | Duplicate check and first-free-slot scan |
+| Remove a vehicle | O(n) | Search for the vehicle |
+| Show all slots | O(n) | Traverses every array element |
+| Show summary | O(1) | Uses the maintained occupied counter |
+| Storage | O(n) | One array element per parking space |
+
+## GitHub submission checklist
+
+1. Create a GitHub repository and push this complete project folder.
+2. Add every team member under **Settings → Collaborators** and ask them to accept the invitation.
+3. Each contributor must make at least **four genuine commits from their own GitHub account**. Coordinate separate meaningful tasks; do not create misleading or backdated commits.
+4. Verify the Contributors page / commit history shows each member's contributions.
+5. Share the repository URL for the review.
+
+See `doc/Abstract.md` for the abstract and `doc/Review.md` for the architecture flow, demo sequence, and viva questions.
